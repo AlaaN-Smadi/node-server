@@ -13,7 +13,7 @@ app.use(express.json());
 
 // Middleware for parsing URL-encoded payloads
 app.use(express.urlencoded({ extended: true }));
-let submissions = {};
+let submissions = [];
 let submissionsCount = 0;
 
 // Set up API routes
@@ -29,7 +29,7 @@ app.get('/api/getSubmissions', async (req, res) => {
 app.post('/api/addSubmissions', async (req, res) => {
     try {
         submissionsCount += 1;
-        submissions = req.body;
+        submissions.push(req.body);
         res.json(submissions);
     } catch (error) {
         console.error(error);
