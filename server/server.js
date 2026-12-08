@@ -37,6 +37,26 @@ app.post('/api/addSubmissions', async (req, res) => {
     }
 });
 
+let proxyData = null;
+
+app.get('/api/getProxyData', async (req, res) => {
+    try {
+        res.json({ proxyData });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error occurred while sending proxy data' });
+    }
+});
+app.post('/api/setProxyData', async (req, res) => {
+    try {
+        proxyData = req.body;
+        res.json({ proxyData });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ message: 'Error occurred while saving proxy data' });
+    }
+});
+
 // Start the server
 const runServer = () => {
     const PORT = process.env.PORT || 3000;
