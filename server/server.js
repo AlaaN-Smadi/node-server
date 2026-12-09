@@ -1,8 +1,12 @@
 const express = require('express');
 const path = require('path');
 const cors = require("cors");
+const testApi = require('./testApi');
 
 const app = express();
+
+// Echo test APIs (mounted before the global CORS middleware so OPTIONS gets echoed too)
+app.use('/api/test', testApi);
 
 // App Level MW
 app.use(cors({ origin: '*' }));
