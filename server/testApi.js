@@ -17,6 +17,7 @@ const echo = (req, res) => {
         body: req.body ?? null,
         headers: req.headers,
         query: req.query,
+        token: 'some testing token'
     });
 };
 
